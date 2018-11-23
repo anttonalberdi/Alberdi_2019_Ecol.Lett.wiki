@@ -1,6 +1,8 @@
-Welcome to the Alberdi_2019_Ecol.Lett wiki!
+## Table of contents
 
-##References
+XXX
+
+## References
 
 * Alberdi, A., Aizpurua, O., Gilbert, M.T.P. & Bohmann, K. (2018). Scrutinizing key steps for reliable metabarcoding of environmental samples. Methods Ecol. Evol., 9, 134–147.
 * Chao, A., Chiu, C.-H. & Hsieh, T.C. (2012). Proposing a resolution to debates on diversity partitioning. Ecology, 93, 2037–2051.
