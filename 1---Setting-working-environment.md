@@ -27,9 +27,14 @@ setwd("/home/mydir/Alberdi/")
 ### Load and visualise data
 We will now load all the data files needed to run this examples.
 ````R
-# Load processed bat diet OTU table
+# Load processed bat diet OTU table. The OTU table is comprised of individual samples (40 columns) and OTUs (363 rows).
 diet.otutable1 <- read.table("diet.otutable1.txt", header=TRUE, row.names=1)
 head(diet.otutable1)
 ncol(diet.otutable1)
 nrow(diet.otutable1)
+# Load phylogenetic tree(s) of OTUs detected in the bat diet. The .tree file contains a single consensus tree, while the .trees file contains 100 trees sampled from a Bayesian MCMC chain.
+diet.tree <- read.nexus("diet.tree")
+class(diet.tree) #class phylo
+diet.trees <- read.nexus("diet.trees")
+class(diet.trees) #class multiphylo
 ````
