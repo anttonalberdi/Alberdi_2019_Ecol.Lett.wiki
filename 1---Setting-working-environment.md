@@ -20,7 +20,16 @@ library(iNEXT)
 library(iNextPD)
 ````
 ### Set working directory
-It is always helpful to define a working local directory in which input and output data files are stored.
+It is always helpful to define a working local directory in which input and output data files are stored. This wiki assumes that all data files are stored in the working directory.
 ````R
 setwd("/home/mydir/Alberdi/")
+````
+### Load and visualise data
+We will now load all the data files needed to run this examples.
+````R
+# Load processed bat diet OTU table
+diet.otutable1 <- read.table("diet.otutable1.txt", header=TRUE, row.names=1)
+head(diet.otutable1)
+ncol(diet.otutable1)
+nrow(diet.otutable1)
 ````
