@@ -25,7 +25,7 @@ It is always helpful to define a working local directory in which input and outp
 setwd("/home/mydir/Alberdi/")
 ````
 ### Load and visualise data
-We will now load all the data files needed to run this examples.
+We will now load all the data files needed to run these examples.
 ````R
 # Load processed bat diet OTU table. The OTU table is comprised of individual samples (40 columns) and OTUs (363 rows).
 diet.otutable1 <- read.table("diet.otutable1.txt", header=TRUE, row.names=1)
