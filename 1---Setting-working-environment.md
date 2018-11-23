@@ -21,3 +21,6 @@ library(iNextPD)
 ```
 ### Set working directory
 It is always helpful to define a working local directory in which input and output data files are stored.
+```R
+setwd(“/home/mydir/Alberdi/”)
+```
