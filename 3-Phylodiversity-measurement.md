@@ -7,7 +7,7 @@ t = an ultrametric phylogenetic tree of class phylo
 ````
 If the introduced order of diversity is q=1, the function automatically modifies the value to 0.99999 so that the diversity value corresponding to the limit of the unity (practically identical) is outputted.
 ````R
-true.phylodiv <- function(x,q,t){
+hill.phylodiv <- function(x,q,t){
 if(q==1){q=0.99999}
 Li <- t$edge.length
 ltips <- sapply(t$edge[, 2], function(node) geiger::tips(t, node))
