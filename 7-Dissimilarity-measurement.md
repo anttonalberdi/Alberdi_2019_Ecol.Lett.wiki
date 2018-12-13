@@ -10,3 +10,23 @@ VqN <- (N - beta)/(N-1)
 #Jaccard-type turnover-complement 
 SqN <- ((1/beta) - 1/N)/(1-1/N)
 ````
+### Example: measuring similarity and dissimilarity from beta phylodiversity
+````R
+q=1
+even.weights <- rep(1/ncol(diet.otutable1.norm),ncol(diet.otutable1.norm)) 
+alpha <- alpha.phylodiv(diet.otutable1.norm,even.weights,diet.tree,q)
+gamma <- gamma.phylodiv(diet.otutable1.norm,even.weights,diet.tree,q)
+beta <- gamma/alpha
+#Sørensen-type overlap (Similarity CqN and dissimilarity CqN_1)
+CqN <- ((1/beta)^(q-1) - (1/N)^(q-1)) / (1 - (1/N)^(q-1))
+CqN_1 <- 1 - CqN
+#Jaccard-type overlap (Similarity UqN and dissimilarity UqN_1)
+UqN <- ((1/beta)^(1-q) - (1/N)^(1-q)) / (1 - (1/N)^(1-q))
+UqN_1 <- 1 - UqN
+#Sørensen-type turnover-complement (Similarity VqN and dissimilarity VqN_1)
+VqN <- (N - beta)/(N-1)
+VqN_1 <- 1 - VqN
+#Jaccard-type turnover-complement (Similarity SqN and dissimilarity SqN_1)
+SqN <- ((1/beta) - 1/N)/(1-1/N)
+SqN_1 <- 1 - VqS
+````
