@@ -1,4 +1,4 @@
-### Basic function alpha.div
+### Basic functions alpha.div
 Hill numbers alpha diversity can be calculated using two approaches that yield an identical result. Both approaches enable weighting subsystems and require three types of information:
 ````R
 x = a 0-1 normalised OTU table (samples as columns and OTUs as rows)
