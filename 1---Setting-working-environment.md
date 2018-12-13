@@ -37,4 +37,13 @@ diet.tree <- read.nexus("diet.tree")
 class(diet.tree) #class phylo
 diet.trees <- read.nexus("diet.trees")
 class(diet.trees) #class multiphylo
+# Check that the OTU names in the OTU table and the tip names in the phylogenetic tree are identical.
+identical(sort(names(abund)),sort(tree$tip.label))
+````
+### Normalise OTU table
+The computation of Hill numbers requires to input relative abundance values, as the sum of relative abundances needs to equal the unity. Hence, the sequence count values must be transformed to the range 0-1. 
+````R
+colSums(diet.otutable1.norm)
+diet.otutable1.norm <- sweep(diet.otutable1, 2, colSums(diet.otutable1), FUN="/")
+colSums(diet.otutable1.norm)
 ````
