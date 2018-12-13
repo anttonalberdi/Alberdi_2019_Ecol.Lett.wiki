@@ -17,6 +17,7 @@ even.weights <- rep(1/ncol(diet.otutable1.norm),ncol(diet.otutable1.norm))
 alpha <- alpha.phylodiv(diet.otutable1.norm,even.weights,diet.tree,q)
 gamma <- gamma.phylodiv(diet.otutable1.norm,even.weights,diet.tree,q)
 beta <- gamma/alpha
+N <- ncol(diet.otutable1.norm)
 #Sørensen-type overlap (Similarity CqN and dissimilarity CqN_1)
 CqN <- ((1/beta)^(q-1) - (1/N)^(q-1)) / (1 - (1/N)^(q-1))
 CqN_1 <- 1 - CqN
