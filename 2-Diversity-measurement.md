@@ -25,6 +25,6 @@ To run it over the whole OTU table:
 ````R
 q=1
 for (i in c(1:ncol(diet.otutable1.norm))){
-print(true.div(diet.otutable1.norm[,i],q))
+print(hill.div(diet.otutable1.norm[,i],q))
 }
 ````
