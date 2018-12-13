@@ -31,5 +31,6 @@ q=seq(from = 0, to = 5, by = (0.1))
 t=diet.tree
 otu.vector <- diet.otutable1.norm[,i]
 names(otu.vector) <- rownames(diet.otutable1.norm)
-hill.profile(otu.vector,q,t)
+hill.profile(otu.vector,q) # Hill numbers
+hill.profile(otu.vector,q,t) # Phylogenetic Hill numbers
 ````
