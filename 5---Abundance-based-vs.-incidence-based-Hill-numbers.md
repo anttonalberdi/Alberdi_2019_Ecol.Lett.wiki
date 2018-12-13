@@ -1,3 +1,5 @@
+Hill numbers of different orders of diversity for an entire system comprised of multiple subsystems (=samples) can be calculated using abundance (= gamma diversity) and incidence approaches.
+
 ````R
 #Abundance-based
 system.vector.abun <- rowSums(diet.otutable1.norm)/ncol(diet.otutable1.norm)
