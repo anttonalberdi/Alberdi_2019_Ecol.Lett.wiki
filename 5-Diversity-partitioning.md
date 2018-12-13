@@ -27,3 +27,13 @@ div <- sum(rowSums(pi.w.q))^(1/(1-q))/N
 return(div)
 }
 ````
+### Basic function gamma.div
+Gamma diversity from Chao et al. 2012, eq. 18 and Chiu et al. 2014; eq. 5b
+````R
+gamma.div <- function(x,w,q){
+if (q==1) {q=0.99999}
+pi.w <- sweep(x,2,w,"*")
+div <- sum(rowSums(pi.w)^q)^(1/(1-q))
+return(div)
+}
+````
