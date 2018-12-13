@@ -38,7 +38,7 @@ return(div)
 }
 ````
 ### Calculation of beta diversity
-Diversity partitioning based on Hill numbers follows the multiplicative definition: qDᵧ = qDα x qDß. Hence, true beta diversity can be obtained from the division between the gamma and the alpha diversities. 
+Diversity partitioning based on Hill numbers follows the multiplicative definition: qDᵧ = qDα x qDß. Hence, beta diversity can be obtained from the division between the gamma and the alpha diversities. 
 ````R
 even.weights <- rep(1/ncol(diet.otutable1.norm),ncol(diet.otutable1.norm)) 
 alpha <- alpha.div(diet.otutable1.norm,even.weights,1)
