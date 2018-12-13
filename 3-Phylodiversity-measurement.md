@@ -18,7 +18,6 @@ ai <- ai[ai != 0]
 phylodiv <- sum(Li/T * ai^q)^(1/(1-q))
 return(phylodiv)
 }
-}
 ````
 To run it for a single sample i (vector of relative abundances summing 1):
 ````R
