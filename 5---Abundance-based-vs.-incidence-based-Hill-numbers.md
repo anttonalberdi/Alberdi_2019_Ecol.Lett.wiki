@@ -1,4 +1,4 @@
-Hill numbers of different orders of diversity for an entire system comprised of multiple subsystems (=samples) can be calculated using abundance (= gamma diversity) and incidence approaches.
+Hill numbers of different orders of diversity for an entire system comprised of multiple subsystems (=samples) can be calculated using abundance and incidence approaches.
 
 ### Abundance-based
 The relative OTU abundances of subsystems are summed and divided by the number of subsystems to obtain a vector of averaged relative OTU abundances that sum to 1, from which Hill numbers are calculated.  
