@@ -29,3 +29,7 @@ for (i in c(1:ncol(diet.otutable1.norm))){
 print(hill.div(diet.otutable1.norm[,i],q))
 }
 ````
+### Examples of different orders of diversity
+Diversity of order 0 (q=0)
+````R
+````
