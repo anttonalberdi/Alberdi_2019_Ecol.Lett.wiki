@@ -25,6 +25,7 @@ i=1
 q=1
 t=diet.tree
 otu.vector <- diet.otutable1.norm[,i]
+names(otu.vector) <- rownames(diet.otutable1.norm)
 hill.phylodiv(otu.vector,q,t)
 ````
 To run it over the whole OTU table:
@@ -32,6 +33,8 @@ To run it over the whole OTU table:
 q=1
 t=diet.tree
 for (i in c(1:ncol(diet.otutable1.norm))){
-print(hill.phylodiv(diet.otutable1.norm[,i],q,t))
+otu.vector <- diet.otutable1.norm[,i]
+names(otu.vector) <- rownames(diet.otutable1.norm)
+print(hill.phylodiv(otu.vector,q,t))
 }
 ````
