@@ -43,7 +43,7 @@ identical(sort(rownames(diet.otutable1)),sort(diet.tree$tip.label))
 ### Normalise OTU table
 The computation of Hill numbers requires to input relative abundance values, as the sum of relative abundances needs to equal the unity. Hence, the sequence count values must be transformed to the range 0-1. 
 ````R
-colSums(diet.otutable1.norm)
+colSums(diet.otutable1)
 diet.otutable1.norm <- sweep(diet.otutable1, 2, colSums(diet.otutable1), FUN="/")
 colSums(diet.otutable1.norm)
 ````
