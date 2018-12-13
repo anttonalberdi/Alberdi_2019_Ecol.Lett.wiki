@@ -1,3 +1,5 @@
+This tutorial is aimed at understanding the mathematical procedures employed to compute Hill numbers and related measures. All the functions explained here have been compiled in the R package hilldiv (https://github.com/anttonalberdi/hilldiv/).
+
 ## Table of contents
 
 XXX
