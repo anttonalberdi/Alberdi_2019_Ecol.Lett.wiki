@@ -30,6 +30,30 @@ print(hill.div(diet.otutable1.norm[,i],q))
 }
 ````
 ### Examples of different orders of diversity
-Diversity of order 0 (q=0)
+Hill number of order 0 (q=0)
 ````R
+#Using hill.div function
+for (i in c(1:ncol(diet.otutable1.norm))){
+print(c(colnames(diet.otutable1.norm)[i],hill.div(diet.otutable1.norm[,i],0)))
+}
+#Using custom script
+apply(diet.otutable1.norm, 2, function(c)sum(c!=0))
+````
+Hill number of order 1 (q=1)
+````R
+#Using hill.div function
+for (i in c(1:ncol(diet.otutable1.norm))){
+print(c(colnames(diet.otutable1.norm)[i],hill.div(diet.otutable1.norm[,i],1)))
+}
+#Taking the exponential of the Shannon index (vegan) 
+exp(vegan::diversity(t(diet.otutable1.norm), index="shannon"))
+````
+Hill number of order 2 (q=2)
+````R
+#Using hill.div function
+for (i in c(1:ncol(diet.otutable1.norm))){
+print(c(colnames(diet.otutable1.norm)[i],hill.div(diet.otutable1.norm[,i],2)))
+}
+#Taking the multiplicative inverse of the Simpson index (vegan) 
+1/(1-(vegan::diversity(t(diet.otutable1.norm), index="simpson")))
 ````
