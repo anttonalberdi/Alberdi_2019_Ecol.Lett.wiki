@@ -1,5 +1,3 @@
-In this section, first basic functions are defined and then true diversities of different orders (q= 0, 1, 2) are computed for each of the samples using different approaches, including direct calculation of true diversities as well as transformed indices. Although the visualisation format might differ, the results of the different approaches are identical.
-
 ### Basic function hill.div
 Create custom function hill.div to compute Hill numbers. The function is based on the Hill numbers equation (Jost 2006), and it requires to input two types of information:
 ````R
@@ -30,6 +28,8 @@ print(hill.div(diet.otutable1.norm[,i],q))
 }
 ````
 ### Examples of different orders of diversity
+In the following Hill numbers are measured directly using the hill.div function and transformed from diversity indices. Although the visualisation format might differ, the results of the different approaches are identical.
+
 Hill number of order 0 (q=0)
 ````R
 #Using hill.div function
