@@ -1,10 +1,11 @@
 In this section, first basic functions are defined and then true diversities of different orders (q= 0, 1, 2) are computed for each of the samples using different approaches, including direct calculation of true diversities as well as transformed indices. Although the visualisation format might differ, the results of the different approaches are identical.
 
-### Basic functions hill.div
+### Basic function hill.div
 Create custom function hill.div to compute Hill numbers. The function is based on the Hill numbers equation (Jost 2006), and it requires to input two types of information:
+````R
 x = a vector of relative abundances suming 1
-q = the order of diversity (>0)
-
+q = the order of diversity (>=0)
+````
 If the introduced order of diversity is q=1, the function automatically modifies the value to 0.99999 so that the diversity value corresponding to the limit of the unity (practically identical) is outputted.
 ````R
 hill.div <- function(x,q){ 
