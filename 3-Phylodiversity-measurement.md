@@ -10,18 +10,27 @@ If the introduced order of diversity is q=1, the function automatically modifies
 true.phylodiv <- function(x,q,t){
 if(q==1){q=0.99999}
 Li <- t$edge.length
-
 ltips <- sapply(t$edge[, 2], function(node) geiger::tips(t, node))
 ai <- unlist(lapply(ltips, function(TipVector) sum(x[TipVector])))
-
 T <- sum(Li * ai)
-
 Li <- Li[ai != 0]
 ai <- ai[ai != 0]
-
 phylodiv <- sum(Li/T * ai^q)^(1/(1-q))
 return(phylodiv)
 }
-
+}
+````
+To run it for a single sample i (vector of relative abundances summing 1):
+````R
+i=1
+q=1
+otu.vector <- diet.otutable1.norm[,i]
+hill.phylodiv(otu.vector,q)
+````
+To run it over the whole OTU table:
+````R
+q=1
+for (i in c(1:ncol(diet.otutable1.norm))){
+print(hill.phylodiv(diet.otutable1.norm[,i],q))
 }
 ````
