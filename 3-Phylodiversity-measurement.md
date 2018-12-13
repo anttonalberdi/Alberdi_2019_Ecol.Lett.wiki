@@ -38,3 +38,36 @@ names(otu.vector) <- rownames(diet.otutable1.norm)
 print(hill.phylodiv(otu.vector,q,t))
 }
 ````
+### Examples of different orders of diversity
+In the following phylogenetic Hill numbers are measured directly using the hill.phylodiv function and transformed from diversity indices. Although the visualisation format might differ, the results of the different approaches are identical.
+
+Hill number of order 0 (q=0)
+````R
+#Using hill.div function
+for (i in c(1:ncol(diet.otutable1.norm))){
+otu.vector <- diet.otutable1.norm[,i]
+names(otu.vector) <- rownames(diet.otutable1.norm)
+print(c(colnames(diet.otutable1.norm)[i],hill.phylodiv(otu.vector,0,diet.tree)))
+}
+#
+````
+Hill number of order 1 (q=1)
+````R
+#Using hill.div function
+for (i in c(1:ncol(diet.otutable1.norm))){
+otu.vector <- diet.otutable1.norm[,i]
+names(otu.vector) <- rownames(diet.otutable1.norm)
+print(c(colnames(diet.otutable1.norm)[i],hill.phylodiv(otu.vector,1,diet.tree)))
+}
+# 
+````
+Hill number of order 2 (q=2)
+````R
+#Using hill.div function
+for (i in c(1:ncol(diet.otutable1.norm))){
+otu.vector <- diet.otutable1.norm[,i]
+names(otu.vector) <- rownames(diet.otutable1.norm)
+print(c(colnames(diet.otutable1.norm)[i],hill.phylodiv(otu.vector,2,diet.tree)))
+}
+#
+````
