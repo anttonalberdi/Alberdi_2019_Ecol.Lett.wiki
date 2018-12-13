@@ -23,13 +23,15 @@ To run it for a single sample i (vector of relative abundances summing 1):
 ````R
 i=1
 q=1
+t=diet.tree
 otu.vector <- diet.otutable1.norm[,i]
-hill.phylodiv(otu.vector,q)
+hill.phylodiv(otu.vector,q,t)
 ````
 To run it over the whole OTU table:
 ````R
 q=1
+t=diet.tree
 for (i in c(1:ncol(diet.otutable1.norm))){
-print(hill.phylodiv(diet.otutable1.norm[,i],q))
+print(hill.phylodiv(diet.otutable1.norm[,i],q,t))
 }
 ````
