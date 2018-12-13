@@ -43,3 +43,11 @@ phylodiv <- sum(Li * (ai/T)^q)^(1/(1 - q))
 return(phylodiv)
 }
 ````
+### Calculation of beta diversity
+Diversity partitioning based on Hill numbers follows the multiplicative definition: qDᵧ = qDα x qDß. Hence, beta phylodiversity can be obtained from the division between the gamma and the alpha phylodiversities. 
+````R
+even.weights <- rep(1/ncol(diet.otutable1.norm),ncol(diet.otutable1.norm)) 
+alpha <- alpha.phylodiv(diet.otutable1.norm,even.weights,diet.tree,1)
+gamma <- gamma.phylodiv(diet.otutable1.norm,even.weights,diet.tree,1)
+beta <- gamma/alpha
+````
