@@ -13,6 +13,7 @@ SqN <- ((1/beta) - 1/N)/(1-1/N)
 ### Example: measuring similarity and dissimilarity from beta phylodiversity
 ````R
 q=1
+if (q==1) {q=0.99999}
 even.weights <- rep(1/ncol(diet.otutable1.norm),ncol(diet.otutable1.norm)) 
 alpha <- alpha.phylodiv(diet.otutable1.norm,even.weights,diet.tree,q)
 gamma <- gamma.phylodiv(diet.otutable1.norm,even.weights,diet.tree,q)
@@ -29,5 +30,5 @@ VqN <- (N - beta)/(N-1)
 VqN_1 <- 1 - VqN
 #Jaccard-type turnover-complement (Similarity SqN and dissimilarity SqN_1)
 SqN <- ((1/beta) - 1/N)/(1-1/N)
-SqN_1 <- 1 - VqS
+SqN_1 <- 1 - SqN
 ````
