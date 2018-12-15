@@ -32,7 +32,7 @@ In the following Hill numbers are measured directly using the hill.div function 
 
 Hill number of order 0 (q=0)
 ````R
-#Using hill.div function
+#Using hill.div function (print sample name and Hill number in each row)
 for (i in c(1:ncol(diet.otutable1.norm))){
 print(c(colnames(diet.otutable1.norm)[i],hill.div(diet.otutable1.norm[,i],0)))
 }
@@ -41,7 +41,7 @@ apply(diet.otutable1.norm, 2, function(c)sum(c!=0))
 ````
 Hill number of order 1 (q=1)
 ````R
-#Using hill.div function
+#Using hill.div function (print sample name and Hill number in each row)
 for (i in c(1:ncol(diet.otutable1.norm))){
 print(c(colnames(diet.otutable1.norm)[i],hill.div(diet.otutable1.norm[,i],1)))
 }
@@ -50,7 +50,7 @@ exp(vegan::diversity(t(diet.otutable1.norm), index="shannon"))
 ````
 Hill number of order 2 (q=2)
 ````R
-#Using hill.div function
+#Using hill.div function (print sample name and Hill number in each row)
 for (i in c(1:ncol(diet.otutable1.norm))){
 print(c(colnames(diet.otutable1.norm)[i],hill.div(diet.otutable1.norm[,i],2)))
 }
