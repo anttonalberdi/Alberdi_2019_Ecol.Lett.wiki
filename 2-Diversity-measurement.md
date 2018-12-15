@@ -17,7 +17,7 @@ To run it for a single sample i (vector of relative abundances summing 1):
 ````R
 i=1 #sample 1 (first column of the OTU table)
 q=1
-otu.vector <- diet.otutable1.norm[,i]
+otu.vector <- diet.otutable1.norm[,i] #subset the i-th column of the OTU table
 hill.div(otu.vector,q)
 ````
 To run it over the whole OTU table:
