@@ -9,13 +9,13 @@ If the introduced order of diversity is q=1, the function automatically modifies
 ````R
 hill.phylodiv <- function(x,q,t){
 if(q==1){q=0.99999}
-Li <- t$edge.length
-ltips <- sapply(t$edge[, 2], function(node) geiger::tips(t, node))
-ai <- unlist(lapply(ltips, function(TipVector) sum(x[TipVector])))
-T <- sum(Li * ai)
-Li <- Li[ai != 0]
-ai <- ai[ai != 0]
-phylodiv <- sum(Li/T * ai^q)^(1/(1-q))
+Li <- t$edge.length #Get branch lengths
+ltips <- sapply(t$edge[, 2], function(node) geiger::tips(t, node)) #List the names of the OTUs descended from each branch
+ai <- unlist(lapply(ltips, function(TipVector) sum(x[TipVector]))) #Sum relative abundances of OTUs descended from each branch
+T <- sum(Li * ai) #Get total depth
+Li <- Li[ai != 0] #Remove 0 values
+ai <- ai[ai != 0] #Remove 0 values
+phylodiv <- sum(Li/T * ai^q)^(1/(1-q)) #Compute the phylodiversity
 return(phylodiv)
 }
 ````
