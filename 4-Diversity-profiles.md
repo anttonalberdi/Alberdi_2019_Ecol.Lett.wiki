@@ -2,20 +2,20 @@
 Create custom function hill.profile to create diversity profiles based on Hill numbers.
 ````R
 x = a vector of relative abundances suming 1
-q = a vector containing sequential q values (e.g. q=c(0,0.5,1,1.5,2,2.5,3,3.5))
-t = an ultrametric phylogenetic tree of class phylo
+q = a vector containing sequential q values (e.g. q=c(0,0.5,1,1.5,2,2.5,3,3.5)) (optional)
+t = an ultrametric phylogenetic tree of class phylo (optional)
 ````
 If the t (tree) argument is used, the output is a phylodiversity profile.
 ````R
 hill.profile <- function(x,q,t){
-if(missing(q)) {q= seq(from = 0, to = 5, by = (0.1))}
+if(missing(q)) {q= seq(from = 0, to = 5, by = (0.1))} #generate q-value sequence vector if missing
 
 profile <- c()
 for (qi in q){
 if(qi==1){qi=0.99999}
-     if(missing(t)){ 
+     if(missing(t)){ #Compute Hill numbers if tree is missing
         div.value <- hill.div(x,qi)
-        }else{
+        }else{ #Compute phylogenetic Hill numbers if tree is inputed
         div.value <- hill.phylodiv(x,qi,t)
     }
 profile <- c(profile,div.value)
