@@ -4,7 +4,7 @@ Create custom function hill.div to compute Hill numbers. The function is based o
 x = a vector of relative abundances suming 1
 q = the order of diversity (>=0)
 ````
-If the introduced order of diversity is q=1, the function automatically modifies the value to 0.99999 so that the diversity value corresponding to the limit of the unity (practically identical) is outputted.
+If the introduced order of diversity is q=1, the function automatically modifies the value to 0.99999 so that the diversity value corresponding to the limit of the unity, which is practically identical, is outputted.
 ````R
 hill.div <- function(x,q){ 
 if(q==1){q=0.99999} 
