@@ -19,13 +19,13 @@ phylodiv <- sum(Li/T * ai^q)^(1/(1-q)) #Compute the phylodiversity
 return(phylodiv)
 }
 ````
-To run it for a single sample i (vector of relative abundances summing 1):
+To run it for a single sample i (vector of relative abundances summing 1). It is necessary the vector to contain the OTU names, so that the link between the OTU relative abundances and the phylogenetic tree tips is established.
 ````R
 i=1
 q=1
 t=diet.tree
 otu.vector <- diet.otutable1.norm[,i]
-names(otu.vector) <- rownames(diet.otutable1.norm)
+names(otu.vector) <- rownames(diet.otutable1.norm) #assign OTU names
 hill.phylodiv(otu.vector,q,t)
 ````
 To run it over the whole OTU table:
