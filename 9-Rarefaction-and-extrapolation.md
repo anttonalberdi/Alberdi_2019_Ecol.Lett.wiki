@@ -66,5 +66,23 @@ return(phylog)
 diet.tree.phylog <- phylo.to.phylog(diet.tree)
 ````
 ### Run iNEXT
+For more information visit:
+https://github.com/JohnsonHsieh/iNEXT
+````R
+#Abundance of one sample
 
+#Incidence_raw of the whole data set
+
+#Incidence_freq of the whole data set
+
+````
 ### Run iNextPD
+For more information visit:
+https://github.com/JohnsonHsieh/iNextPD
+````R
+#Abundance of one sample
+
+#Incidence_raw of the whole data set
+
+
+````
