@@ -65,3 +65,6 @@ return(phylog)
 #Run the function
 diet.tree.phylog <- phylo.to.phylog(diet.tree)
 ````
+### Run iNEXT
+
+### Run iNextPD
