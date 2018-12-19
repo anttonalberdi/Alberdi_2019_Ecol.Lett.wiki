@@ -22,7 +22,7 @@ iNextPD requires the phylogenetic tree to be in 'phylog' format. As in our examp
 ````R
 #Declare the function
 phylo.to.phylog<-function(tree){
-
+    #subfunction to create a newick tree from the phylo object 
     phylo.to.newick<-function(tree){
       tree<-reorder.phylo(tree,"cladewise")
       n<-length(tree$tip)
