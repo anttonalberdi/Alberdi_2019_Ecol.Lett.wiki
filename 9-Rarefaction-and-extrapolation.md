@@ -1,6 +1,13 @@
 ### Prepare data for iNEXT/iNextPD
-Abundance-based rarefaction and extrapolation using iNEXT/iNextPD can be directly performed using an OTU table. Incidence-based analyses require the OTU table to be modified.
+Abundance-based rarefaction and extrapolation using iNEXT/iNextPD can be directly performed using an OTU table. In the following examples analyse abundance-based rarefaction and extrapolation is performed for a single sample, and incidence-based analysis for the whole system
 
+#### Modification for "abundance"
+````R
+#Subset the OTU abundance values of one sample and sort in decreasing order
+diet.otutable1.MSc5.abun <- rev(sort(diet.otutable1[,5]))
+#remove zeros
+diet.otutable1.MSc5.abun <- diet.otutable1.MSc5.abun[diet.otutable1.MSc5.abun > 0]	
+````
 #### Modification for "incidence_raw"
 Transform the OTU table to a binary format through replacing all >0 values by 1.
 ````R
@@ -69,20 +76,28 @@ diet.tree.phylog <- phylo.to.phylog(diet.tree)
 For more information visit:
 https://github.com/JohnsonHsieh/iNEXT
 ````R
-#Abundance of one sample
+#Abundance of one sample (rather slow due to the high number of sequences)
+inext.abun <- iNEXT(diet.otutable1.MSc5.abun, q=1, datatype="abundance")
+#Incidence_raw of the whole data set (fast)
+inext.inc.raw <- iNEXT(diet.otutable1.inc.raw, q=1, datatype="incidence_raw")
+#Incidence_freq of the whole data set (fast, it yields the same results as 'incidence_raw')
+inext.inc.freq <- iNEXT(diet.otutable1.inc.freq, q=1, datatype="incidence_freq")
 
-#Incidence_raw of the whole data set
-
-#Incidence_freq of the whole data set
+#Plot the three results
+ggiNEXT(inext.inc.abun)
+ggiNEXT(inext.inc.raw)
+ggiNEXT(inext.inc.freq)
 
 ````
 ### Run iNextPD
 For more information visit:
 https://github.com/JohnsonHsieh/iNextPD
 ````R
-#Abundance of one sample
+#Abundance of one sample (very slow)
+inextpd.abun <- iNextPD(diet.otutable1.inc.raw, q=1, datatype="abundance")
 
-#Incidence_raw of the whole data set
+#Incidence_raw of the whole data set (slow)
+inextpd.inc.raw <- iNextPD(diet.otutable1.inc.raw, q=1, datatype="incidence_raw")
 
 
 ````
