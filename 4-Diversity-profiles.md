@@ -20,7 +20,7 @@ if(qi==1){qi=0.99999}
     }
 profile <- c(profile,div.value)
 }
-plot(profile, xaxt="n", type="l", xlab = "Order of diversity", ylab = "Effective number of OTUs")
+plot(profile, xaxt="n", type="l", xlab = "Order of diversity", ylab = "Hill number")
 axis(1,at=1:length(q),labels=as.character(q))
 }
 ````
