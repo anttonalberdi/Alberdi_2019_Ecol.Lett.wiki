@@ -15,7 +15,7 @@ Create a vector of decreasing incidence values preceded by the number of samplin
 #create vector
 diet.otutable1.inc.freq <- c(ncol(diet.otutable1),rev(sort(rowSums(diet.otutable1 != 0))))
 #remove zeros
-diet.otutable1.inc.freq <- diet.otutable1.inc.freq[diet.otutable1.inc.freq > 0]}	
+diet.otutable1.inc.freq <- diet.otutable1.inc.freq[diet.otutable1.inc.freq > 0]	
 ````
 #### Modification of the phylogeny
 iNextPD requires the phylogenetic tree to be in 'phylog' format. As in our examples the phylogenetic tree is a 'phylo' object, it needs to be transformed. This can be done using the following 'phylo.to.phylog' function.
