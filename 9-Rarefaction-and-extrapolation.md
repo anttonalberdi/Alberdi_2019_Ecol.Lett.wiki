@@ -3,7 +3,7 @@ Abundance-based rarefaction and extrapolation using iNEXT/iNextPD can be directl
 
 #### Modification for "abundance"
 ````R
-#Subset the OTU table and 
+#Subset the OTU table 
 diet.otutable1.MSc5.abun <- diet.otutable1[,5]
 #Add the OTU names (necessary for iNextPD)
 names(diet.otutable1.MSc5.abun) <- rownames(diet.otutable1)
