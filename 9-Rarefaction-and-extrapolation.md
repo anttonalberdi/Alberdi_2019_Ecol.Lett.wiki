@@ -100,6 +100,6 @@ inextpd.abun <- iNextPD(diet.otutable1.MSc5.abun, q=1, datatype="abundance",phy=
 inextpd.inc.raw <- iNextPD(diet.otutable1.inc.raw, q=1, datatype="incidence_raw",phy=tree.phylog,labels=rownames(diet.otutable1))
 
 #Plot the two results
-ggiNextPD(inextpd.inc.abun)
-ggiNextPD(inextpd.inc.raw)
+ggiNEXT(inextpd.inc.abun)
+ggiNEXT(inextpd.inc.raw)
 ````
