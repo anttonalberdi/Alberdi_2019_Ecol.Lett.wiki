@@ -84,7 +84,7 @@ inext.inc.raw <- iNEXT(diet.otutable1.inc.raw, q=1, datatype="incidence_raw")
 inext.inc.freq <- iNEXT(diet.otutable1.inc.freq, q=1, datatype="incidence_freq")
 
 #Plot the three results
-ggiNEXT(inext.inc.abun)
+ggiNEXT(inext.abun)
 ggiNEXT(inext.inc.raw)
 ggiNEXT(inext.inc.freq)
 
@@ -94,10 +94,10 @@ For more information visit:
 https://github.com/JohnsonHsieh/iNextPD
 ````R
 #Abundance of one sample (very slow)
-inextpd.abun <- iNextPD(diet.otutable1.MSc5.abun, q=1, datatype="abundance",phy=tree.phylog,labels=rownames(diet.otutable1))
+inextpd.abun <- iNextPD(diet.otutable1.MSc5.abun, q=1, datatype="abundance",phy=diet.tree.phylog,labels=rownames(diet.otutable1))
 
 #Incidence_raw of the whole data set (slow)
-inextpd.inc.raw <- iNextPD(diet.otutable1.inc.raw, q=1, datatype="incidence_raw",phy=tree.phylog,labels=rownames(diet.otutable1))
+inextpd.inc.raw <- iNextPD(diet.otutable1.inc.raw, q=1, datatype="incidence_raw",phy=diet.tree.phylog,labels=rownames(diet.otutable1))
 
 #Plot the two results
 ggiNEXT(inextpd.inc.abun)
