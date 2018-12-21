@@ -7,7 +7,7 @@ system.vector.abun <- rowSums(diet.otutable1.norm)/ncol(diet.otutable1.norm)
 hill.div(system.vector.abun,0)
 hill.div(system.vector.abun,1)
 hill.div(system.vector.abun,2)
-#These values correspond to gamma diversity with even weights
+#These values correspond to gamma diversity with even weights (defined later in this tutorial)
 even.weights <- rep(1/ncol(diet.otutable1.norm),ncol(diet.otutable1.norm)) 
 gamma.div(diet.otutable1.norm,even.weights,0)
 gamma.div(diet.otutable1.norm,even.weights,1)
