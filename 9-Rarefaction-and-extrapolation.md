@@ -3,10 +3,10 @@ Abundance-based rarefaction and extrapolation using iNEXT/iNextPD can be directl
 
 #### Modification for "abundance"
 ````R
-#Subset the OTU abundance values of one sample and sort in decreasing order
-diet.otutable1.MSc5.abun <- rev(sort(diet.otutable1[,5]))
-#remove zeros
-diet.otutable1.MSc5.abun <- diet.otutable1.MSc5.abun[diet.otutable1.MSc5.abun > 0]	
+#Subset the OTU table and 
+diet.otutable1.MSc5.abun <- diet.otutable1[,5]
+#Add the OTU names (necessary for iNextPD)
+names(diet.otutable1.MSc5.abun) <- rownames(diet.otutable1)
 ````
 #### Modification for "incidence_raw"
 Transform the OTU table to a binary format through replacing all >0 values by 1.
@@ -93,13 +93,13 @@ ggiNEXT(inext.inc.freq)
 For more information visit:
 https://github.com/JohnsonHsieh/iNextPD
 ````R
-#Abundance of one sample (very slow)
-inextpd.abun <- iNextPD(diet.otutable1.MSc5.abun, q=1, datatype="abundance",phy=diet.tree.phylog,labels=rownames(diet.otutable1))
+#Abundance of one sample
+inextpd.abun <- iNextPD(diet.otutable1.MSc5.abun, q=1, datatype="abundance",phy=diet.tree.phylog,labels=names(diet.otutable1.MSc5.abun),size=c(1,500,1000,1500,2000,2500,3000,3500,4000,4500,5000,5500,6000,6500,7000,7500,8000,8500,9000,9500,10000,10500,11000,11500,12000,12500,13000,13500,14000,14500,15000))
 
-#Incidence_raw of the whole data set (slow)
-inextpd.inc.raw <- iNextPD(diet.otutable1.inc.raw, q=1, datatype="incidence_raw",phy=diet.tree.phylog,labels=rownames(diet.otutable1))
+#Incidence_raw of the whole data set
+inextpd.inc.raw <- iNextPD(diet.otutable1.inc.raw, q=1, datatype="incidence_raw",phy=diet.tree.phylog,labels=rownames(diet.otutable1),size=c(1,5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100))
 
 #Plot the two results
-ggiNEXT(inextpd.inc.abun)
+ggiNEXT(inextpd.abun)
 ggiNEXT(inextpd.inc.raw)
 ````
